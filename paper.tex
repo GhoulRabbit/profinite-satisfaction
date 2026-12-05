@@ -1,0 +1,183 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}\raggedbottom\widowpenalty=6500\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}\newcommand{\F}{\mathbb F}\newcommand{\Pow}{\mathcal P}
+\newcommand{\Sub}{\operatorname{Sub}}\newcommand{\Nor}{\mathcal N}
+\newcommand{\VertexSort}{\operatorname{Vert}}\newcommand{\Adj}{\operatorname{Adj}}
+\newcommand{\Align}{\operatorname{Align}}\newcommand{\Mem}{\operatorname{Mem}}
+\newcommand{\Sig}{\boldsymbol{\Sigma}}\newcommand{\Pii}{\boldsymbol{\Pi}}
+\newcommand{\Sat}{\operatorname{Sat}}\newcommand{\Fr}{\widehat F_\omega}
+\hypersetup{pdftitle={First-order satisfaction in profinite groups at every projective level},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries First-order satisfaction in profinite groups at every projective level\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+For each positive integer $n$ there is a first-order sentence in the pure group language whose satisfaction set among countably based profinite groups is $\Sig^1_n$-complete under continuous reductions. Negation gives the dual result. The lower bounds already hold on a closed family of split metabelian groups of exponent six. The construction interprets a countable graph together with its full power set: a pair of inverse elements of order three represents a vertex, and conjugation by one group element records a subset of the vertices. Countability of the interpreted vertex sort in every compact metrizable group gives the matching upper bounds on the entire parameter space. At the bottom of the hierarchy the existential bound $\Sig^0_2$ is sharp already for abelian pro-$p$ groups. One computable inverse system of finite metabelian groups has a limit whose pure first-order theory is many-one equivalent to full second-order arithmetic truth.
+
+\noindent\textit{Keywords.} Profinite groups, projective hierarchy, first-order satisfaction, monadic second-order logic, continuous reductions.
+
+\section{What can one group sentence see?}
+The sentence asserting the existence of a nonidentity element of order two makes no reference to topology. Yet on a parameter space of compact groups its truth can change at a limit. A more striking possibility is that a single group quantifier could choose a whole set of integers. We construct groups in which a conjugating element makes just such a choice, and in which the integers on which it acts can themselves be recognized in the group language.
+
+Nies asks for the possible complexity of the class of profinite groups satisfying a first-order sentence \cite[Problem 17]{workshop}; the projective upper bound is explicit in his earlier lecture \cite{lecture}. Finite axiomatizations of individual profinite groups, studied by Nies, Segal and Tent \cite{nst}, provide a different source of examples of such classes. We work with countably based profinite groups, as in the Polish parameter space of \cite[Section 2.2]{nies}. A profinite group is a compact inverse limit of finite groups. All sentences below use just multiplication, inverse and identity. They are evaluated in the underlying abstract group, over \emph{all} its elements.
+
+Write $\Sat_X(\varphi)$ for the codes in a space $X$ whose groups satisfy $\varphi$. We use either of two compact metrizable spaces. The first is $X=\Nor(\Fr)$, the closed normal subgroups of the free profinite group on a sequence of generators converging to the identity; a code $N$ names $\Fr/N$. The second is the space $\Sub(P)$ of closed subgroups of $P=\prod_{m\ge1}(S_m)^{\N}$, where $S_m$ is the finite symmetric group. Both carry the Vietoris topology on closed subsets. Every countably based profinite group occurs in both spaces: for the second, use countably many finite quotients separating points and their regular permutation representations.
+
+\begin{theorem}\label{main}
+For each $n\ge1$ there is a single first-order group sentence $\varphi_n$ such that, in each of the two spaces $X$,
+$\Sat_X(\varphi_n)$ is $\Sig^1_n$-complete and $\Sat_X(\neg\varphi_n)$ is $\Pii^1_n$-complete under continuous reductions from Cantor space. The lower bounds hold on one closed family of split metabelian groups of exponent six, independent of $n$. Every first-order satisfaction set is projective of some finite level.
+\end{theorem}
+Here the pointclasses are boldface. Completeness means membership in the indicated class and continuous reducibility of every subset of Cantor space in that class. The conclusion describes the full range of finite projective \emph{levels} reached by complete examples. It leaves room for distinctions between individual Wadge degrees within each level.
+
+\section{A compact group attached to a graph}
+Let $\Gamma$ be a simple undirected graph on $\N$. Write $A=\F_2^{\N}$ with the product topology, $E=E(\Gamma)$, and set
+\[
+ V_\Gamma=\prod_{i\in\N}\F_3\ \times\!\!\prod_{\{i,j\}\in E}\F_3^2,
+ \qquad G_\Gamma=V_\Gamma\rtimes A.
+\]
+On the $i$th vertex coordinate $a\in A$ acts by multiplication by $\chi_i(a)=(-1)^{a_i}$. On the coordinate of the edge $\{i,j\}$ it acts by the scalar $\chi_i(a)\chi_j(a)$. In particular this action is continuous. Multiplication has the rule $(v,a)(w,b)=(v+a\cdot w,a+b)$. Each square lies in $V_\Gamma$, each cube of an element of $V_\Gamma$ is the identity, and $G_\Gamma/V_\Gamma$ is abelian. This proves the exponent bound and metabelianity. Two distinct vertex indices also yield a commuting pair of elements of orders two and three, so the exponent is exactly six. An element with cube one lies in $V_\Gamma$, as its image in $A$ has cube one.
+
+Interpreting graphs in profinite groups already plays a role in Nies's profinite version of Mekler's construction \cite[Section 7]{nies}. Here the required extra sort is the full collection of vertex subsets. The sign action supplies that sort. The multiplicity of an edge character is also important: if we gave an edge just one copy of $\F_3$, its two nonzero elements would look like a vertex. Its two-dimensional space instead contains eight nonzero elements with exactly the same conjugation signs. This numerical difference can be read by a first-order formula.
+
+\begin{lemma}\label{codes}
+The graph-to-group map admits continuous injective codings into each space $X$. Each coding has closed image.
+\end{lemma}
+\begin{proof}
+For the subgroup coding, give each vertex its own factor $\F_3\rtimes C_2$ and each potential edge a factor $\F_3^2\rtimes C_2$, with the nontrivial involution acting by inversion. Use all these factors in a fixed compact product. An element of $G_\Gamma$ appears in the product with its given vertex signs; each edge sign is the product of the endpoint signs. Set the vector at each missing edge equal to zero, allowing the prescribed sign there. This identifies $G_\Gamma$ with a closed subgroup of the product. Every projection to finitely many factors is determined by finitely many adjacency bits, even if the projection omits some endpoints. Hence the assignment is continuous in the compact subgroup hyperspace. The presence of an edge is recovered by the existence of a nonzero vector in that coordinate. The product embeds as a closed subgroup of $P$ by the finite regular representations.
+
+For the quotient coding take $G_*$ built from the complete graph. Let $B_\Gamma$ consist of the vectors supported on the missing-edge coordinates, with all vertex coordinates and all signs trivial. It is a closed normal subgroup since signs act by scalars on each coordinate. Projection forgetting just these vectors gives $G_*/B_\Gamma\simeq G_\Gamma$. The compact set $B_\Gamma$ varies continuously, since its projections to finite sets of coordinates are locally constant. Fix a surjection $\pi:\Fr\longrightarrow G_*$ as in \cite[Definition 2.2]{nies}. Explicitly, the one-coordinate generators of the vertex and edge vector groups and the one-coordinate generators of $A$ give a topologically generating sequence converging to the identity. Send the free generators to that sequence.
+
+The surjection $\pi$ is open: it is the quotient map of a compact group by a closed normal subgroup, followed by a homeomorphism. Pullback of compact sets by $\pi$ is continuous on the hyperspaces. In fact $\pi^{-1}(B)$ meets an open set $U$ precisely when $B$ meets the open set $\pi(U)$; it is contained in $U$ precisely when $B$ avoids the compact set $\pi(\Fr\setminus U)$. Thus $\Gamma\mapsto\pi^{-1}(B_\Gamma)$ is the required continuous coding, and distinct graphs give distinct kernels. In either model the domain $2^{[\N]^2}$ is compact and the target Hausdorff, giving a closed image.
+\end{proof}
+
+\section{Reading vertices, edges, and arbitrary subsets}
+In a multiplicative group write $v^g=gvg^{-1}$. Call $v$ a sign vector if $v^3=1$, $v\ne1$ and
+\[
+ \forall g\quad (v^g=v\ \lor\ v^g=v^{-1}).
+\]
+For a sign vector the two possibilities are distinct. They give a character $\chi_v:G\to\{1,-1\}$, since each conjugation acts on the cyclic subgroup generated by $v$. For compact groups this character is continuous: the orbit is finite and carries the discrete subspace topology.
+
+Define $\Align(v,w)$ by $w^3=1$ and
+\[
+ \forall g\quad\bigvee_{\epsilon\in\{1,-1\}}
+       (v^g=v^\epsilon\ \land\ w^g=w^\epsilon).
+\]
+Define $\VertexSort(v)$ to assert that $v$ is a sign vector and
+\[
+ \forall w\quad
+ \bigl(\Align(v,w)\ \longrightarrow\ (w=1\ \lor\ w=v\ \lor\ w=v^{-1})\bigr).
+\]
+On these representatives use the equivalence $v\sim w$ if $w=v$ or $w=v^{-1}$. For representatives of distinct classes, $\Adj(v,w)$ asks for $u^3=1$, $u\ne1$ such that
+\[
+ \forall g\quad
+ \bigvee_{\epsilon,\eta\in\{1,-1\}}
+ \bigl(v^g=v^\epsilon\ \land\ w^g=w^\eta\
+          \land\ u^g=u^{\epsilon\eta}\bigr).
+\]
+Finally $\Mem(t,v)$ is $v^t=v^{-1}$. These are finite formulas; the displayed disjunctions just abbreviate two or four alternatives.
+
+\begin{proposition}\label{interp}
+In $G_\Gamma$, the $\VertexSort$-classes, with relation $\Adj$, form the graph $\Gamma$. The subsets of these classes defined by $\Mem(t,\cdot)$ as $t$ ranges over $G_\Gamma$ are exactly $\Pow(\N)$.
+\end{proposition}
+\begin{proof}
+All nonidentity cube roots of one are vectors in $V_\Gamma$. A vector fixed or negated by every $a\in A$ has all its nonzero coordinates in a single character block. Indeed two different characters on the list of singletons and two-element subsets of $\N$ differ on the indicator of some one-element set. Its action changes one of the two signs without changing the other, so the resulting vector is neither the original nor its negative. Conversely every vector in a single block is fixed or negated by each conjugation, since $V_\Gamma$ acts trivially on itself.
+
+For such a vector the aligned vectors are exactly its block, including zero. The $\VertexSort$ condition detects a block with just three elements, precisely a vertex block. Its two nonzero vectors are identified by $\sim$. For distinct $i,j$, the product character $\chi_i\chi_j$ occurs on a nonzero vector exactly when the edge $\{i,j\}$ is present. This proves the adjacency test including the failure of the test on a nonedge. Finally $t=(v,a)$ inverts the representatives at precisely the indices with $a_i=1$. The direct \emph{product} in $A$ supplies every binary sequence, including every noncomputable one, so every subset occurs.
+\end{proof}
+
+It follows that monadic second-order graph formulas can be translated effectively into first-order group formulas on this family. Relativize graph vertex variables to $\VertexSort$, use $\sim$ for equality, and let a set variable range over all group elements with membership $\Mem$. Set equality, if present, is extensional equality on vertices. Duplicating each vertex representative and having several names for a set do not affect the truth of the translation: this follows by induction, using the surjectivity in Proposition~\ref{interp} at the set-quantifier step.
+
+\section{The upper bound outside the constructed family}
+Hardness on one closed family does not by itself bound the complexity on the entire space. An arbitrary compact group need not encode all subsets in the manner above. The following fact is the feature of the interpretation we need on those groups.
+
+\begin{lemma}\label{borel}
+In either universal parameter space, the relation $\VertexSort$ on the bundle of coded elements is Borel with countable sections. On vertex representatives, $\sim$, $\Adj$ and $\Mem$ are Borel. A formula built out of these relations using Boolean operations and quantification over vertices has Borel satisfaction relation with any finite tuple of free vertex and set parameters.
+\end{lemma}
+\begin{proof}
+For subgroups of $P$, the bundle $\{(H,x):x\in H\}$ and the corresponding tuple bundles are compact. For quotient codes represent an element by its coset as a compact subset of $\Fr$. The bundle of tuples $(N,x_1N,\ldots,x_kN)$ is the continuous image of $\Nor(\Fr)\times\Fr^k$ and hence compact. Multiplication and inversion in a fiber are continuous on the bundles: they are product and inverse of compact cosets in a compact topological group. In both presentations equations between words are closed. Furthermore, when base codes converge, each element in the limiting fiber can be approximated in the successive fibers. For subgroups this is Vietoris convergence; for a coset $xN$ just take $xN_j$. The same observation applies with converging free parameters in a tuple bundle.
+
+Consequently a universal quantifier over $g$ applied to a finite disjunction of conjunctions of closed equations gives a closed relation. To see this directly, take any convergent sequence of parameters satisfying the relation and approximate an arbitrary limiting $g$ in the preceding fibers. In particular $\Align$ and the universal parts of the sign-vector and adjacency tests are closed. An offending aligned $w$ distinct from $1,v,v^{-1}$ is described by intersecting a closed condition with an open one and projecting. In a compact metric bundle this intersection is $F_\sigma$, and its projection is $F_\sigma$ because projections of compact sets are compact. This gives a Borel vertex test. The same argument projects the nontrivial witness $u$ for adjacency. The remaining displayed relations use only equations or their finite Boolean combinations.
+
+Every compact metrizable group has countably many clopen subsets: each is a finite union of members of a fixed countable base, by compactness. Hence it has at most countably many continuous characters to $\{1,-1\}$, as a character is determined by its clopen kernel. For any such character, once a single $\VertexSort$-representative $v$ is present, all other representatives with that character are aligned with $v$ and must be $v$ or $v^{-1}$. This gives the asserted countable sections on \emph{all} groups. The projection of a Borel relation with countable sections is Borel by the Lusin--Novikov theorem \cite[Theorem 18.10]{kechris}. Apply it after intersecting with $\VertexSort$ at each existential vertex quantifier, retaining the free parameters. Universal vertex quantifiers follow by complement.
+\end{proof}
+
+\section{From arithmetic to a single sentence}
+We give details of the continuous reduction, since interpreting each individual graph up to isomorphism would be a weaker assertion. Fix $n\ge1$. By the normal form for the projective hierarchy there is a $\Sig^1_n$-complete subset $U_n$ of $2^{\N}$ of the form
+\[
+ P\in U_n\quad\Longleftrightarrow\quad
+ (\N,+,\cdot,P)\models
+ \exists X_1\,\forall X_2\cdots Q X_n\ \theta(P,X_1,\ldots,X_n),
+\]
+where the $X_i$ range over subsets of $\N$ and $\theta$ has number quantifiers only. Here and below a function symbol may be replaced by its graph. Recall one construction: ill-foundedness of trees on $\N$ is complete analytic with an arithmetic branch test; equivalently use a universal analytic set of pairs coding a tree and an input. Taking complements and projecting over a real parameter gives universal predicates at successive levels, retaining a code and an input as the two free parameters. Continuous pairing puts these two parameters into $P$. Functions $\N\to\N$ are represented by sets coding their graphs, with totality and single-valuedness arithmetic. This gives the displayed normal form without any noncomputable parameter fixed in the formula; see \cite[Sections 25 and 37]{kechris} for the universal-set construction. Hardness under continuous reductions follows by fixing a universal-set code.
+
+\begin{lemma}\label{graphcoding}
+On a fixed countable carrier one can continuously assign a simple graph $\Gamma_P$ to $P\in2^{\N}$ so that $(\N,+,\cdot,P)$ is first-order interpretable in $\Gamma_P$ by fixed formulas. For a computable $P$ this graph is computable.
+\end{lemma}
+\begin{proof}
+Provide number nodes, tuple nodes for each true addition and multiplication triple and one potential tuple for each unary assertion $P(i)$. A tuple has one slot node for each argument position. Join the tuple to its slots and each slot to its corresponding number, even when two argument values agree. For $P(i)$ leave the edge from the unary tuple to its slot absent if $i\notin P$. All sets of nodes and all other edges are independent of $P$.
+
+Distinguish number nodes, the finitely many tuple sorts, and position sorts by attaching different fixed numbers $d\ge2$ of private pendant neighbors to each node of a given sort. Each old node has degree at least two, and its degree-one neighbors are exactly the newly attached leaves. Thus having exactly $d$ degree-one neighbors identifies each sort by a first-order formula. Reading the slot paths now recovers the two operation graphs and the unary relation. The carrier and tags admit a computable enumeration. Every adjacency query is constant or depends on one bit of $P$. This proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Translate the displayed definition of $U_n$ through Lemma~\ref{graphcoding} and Proposition~\ref{interp}. When interpreting sets of natural numbers, read their memberships only at number nodes. Every subset of these nodes extends to a subset of the entire graph, so the resulting formula has the intended full semantics. Call the pure group sentence $\varphi_n$. Then
+\[
+ P\in U_n\quad\Longleftrightarrow\quad G_{\Gamma_P}\models\varphi_n .
+\]
+The map is continuous into each $X$ by the two coding lemmas, which proves hardness on the stated closed family.
+
+For the matching upper bound, the translated matrix of $\varphi_n$ has only vertex quantifiers once adjacency, membership, equality and vertex tests are treated as the Borel relations of Lemma~\ref{borel}. The graph sort definitions and the interpretation of arithmetic relations use only such vertex quantifiers. Consequently this whole matrix is Borel on the tuple bundle over \emph{every} code. Each of the $n$ alternating set quantifiers in the display becomes a quantifier over a group element. Starting with the Borel matrix, projection and relative complement along these compact metrizable fibers give a $\Sig^1_n$ set. Equivalently regard the bundle as a closed subspace of a product of Polish spaces and restrict each quantifier to its fiber. Negation gives the dual result.
+
+Finally an arbitrary finite first-order sentence starts from closed word equations and uses a finite number of Boolean operations and projections in the same bundles. These operations stay in the finite projective hierarchy.
+\end{proof}
+
+For an example of the first alternation, take a tree $T$ on finite sequences of integers and mark its immediate-successor relation in a graph by the same incidence scheme. An infinite branch exists exactly when there is a nonempty subset of tree nodes every member of which has an immediate successor in the subset. One group element chooses the whole subset. The remaining checks quantify only over the countable interpreted graph. The higher levels arise from alternating choices of entire subsets.
+
+\section{A sharp existential bound}
+The preceding analytic-complete example has restricted vertex quantifiers inside its set test. A genuinely existential group sentence, one with a quantifier-free matrix, has a smaller sharp bound. Block obtained sharp effective bounds for the existential theory of a group given by a permutation tree \cite[Proposition 7]{block}. Here the sentence and the prime are fixed, and the parameter varies over group codes.
+
+\begin{proposition}\label{torsion}
+Existential first-order satisfaction sets in both $X$ are $F_\sigma$. For each prime $p$, the sentence $\exists x\,(x^p=1\land x\ne1)$ is $\Sig^0_2$-complete, with hardness already on abelian pro-$p$ groups.
+\end{proposition}
+\begin{proof}
+A quantifier-free matrix is a finite Boolean combination of closed word equations, hence $F_\sigma$. Projection down a compact tuple bundle preserves $F_\sigma$ as in Lemma~\ref{borel}. To obtain a sharp example, use a binary matrix $y$. The condition that some row is identically zero is $\Sig^0_2$-complete: for a union $\bigcup_i F_i$ of closed subsets of Cantor space, put a one in column $j$ of row $i$ exactly when the cylinder of length $j$ around the input misses $F_i$. This is a continuous reduction. Write $r_i$ for the first position of a one, or $\infty$ for an all-zero row. This map is continuous to the one-point compactification of $\N$.
+
+In the subgroup model use the additive groups $C_p$ and $\mathbb Z_p$. In $C_p\times\mathbb Z_p$ let $H_r$ be the closed subgroup topologically generated by $(1,p^r)$, for $r<\infty$. It is the image of $\mathbb Z_p$ under $t\mapsto(t\bmod p,p^rt)$ and is torsion free. As $r\to\infty$ these subgroups converge to $H_\infty=C_p\times\{0\}$: the second coordinate tends uniformly to zero and each first coordinate is attained. The product $\prod_i H_{r_i}$ depends continuously on $y$ (test finitely many coordinates) and has a nontrivial element killed by $p$ exactly when some $r_i=\infty$. The fixed ambient group embeds closedly in $P$ via its finite quotients.
+
+For quotient codes use $B=\mathbb Z_p\times\mathbb Z_p^{\N}$ and write points as $(a,b)$. For finite $r$ put $K_r=\ker((a,b)\mapsto a+pb_r)$. Set $K_\infty=\{(a,b):a\in p\mathbb Z_p\}$. The respective quotients are $\mathbb Z_p$ and $C_p$. We have $K_r\subseteq K_\infty$, while each point of $K_\infty$ is approximated by points of $K_r$ obtained by changing only $b_r$ to $-a/p$. In particular, on each finite cylinder the projections eventually agree, so $K_r\to K_\infty$. Pull the continuously varying kernel $\prod_i K_{r_i}$ back under a fixed epimorphism $\Fr\to B^{\N}$, using Lemma~\ref{codes}'s pullback argument. The quotient is the product of the corresponding one-row quotients and has the required torsion exactly in the same case.
+\end{proof}
+
+\section{One computable profinite group}
+Block asks how complex the full theory of a profinite permutation group can be in the absence of orbit independence \cite[end of Section 3]{block}. The interpretation gives a sharp answer for computable presentations. By full second-order arithmetic truth we mean the set of sentences true in $(\N,\Pow(\N),+,\cdot,\in)$ with standard, full semantics.
+
+\begin{corollary}
+There is a computable inverse sequence of finite split metabelian groups of exponent dividing six, with computable surjective bonding maps, whose limit $H$ has pure first-order theory computably many-one equivalent to full second-order arithmetic truth.
+\end{corollary}
+\begin{proof}
+Take $\Gamma=\Gamma_{\varnothing}$ from Lemma~\ref{graphcoding}, interpreting standard arithmetic, and let $H=G_\Gamma$. Given a second-order arithmetic sentence, the two interpretations above effectively produce a first-order group sentence true in $H$ exactly when the original sentence is true in full semantics. This proves one reduction. For the explicit presentation use the induced finite graph on the first $m$ vertices, its vertex and edge blocks, and the first $m$ signs. Forgetting the last vertex and all coordinates incident with it gives computable surjective homomorphisms, whose limit is the specified full product semidirect group.
+
+For the other direction, represent each element by one set of integers coding a compatible sequence in this computable inverse system. The validity of such a code is arithmetical, as are equality, multiplication and inverse on valid codes, by checking the finite coordinates. Recursion on the syntax translates each group sentence effectively into a second-order arithmetic sentence. All compatible sequences occur as elements of the limit, giving the reverse reduction. This upper bound applies to every computable inverse system of finite groups.
+
+To pass to Block's tree presentation in $S_\infty$, act by left translation on the disjoint union of the finite quotient groups in the sequence. The connecting maps are onto. A finite list of proposed permutation values extends to a genuine element exactly when some element at the largest stage mentioned realizes all the assignments after projection. This is a finite decidable test; the possible immediate extensions are computably bounded by the finite orbit involved. Thus the example has a computable permutation tree even with the branching information supplied.
+\end{proof}
+
+\noindent\textbf{Acknowledgment.} This project began with a search for an open problem in mathematical logic where an explicit construction could decide the question. Astra, an OpenAI system, developed the construction, proofs and manuscript in the course of that collaboration.
+
+\begin{thebibliography}{9}
+\bibitem{workshop} G.~Barmpalias, N.~Bazhenov, C.~T.~Chong, W.~Dai, S.~Gao et al., \emph{Open problems in computability theory and descriptive set theory}, 2025, Problem~17, p.~7. \href{https://arxiv.org/abs/2507.03972}{arXiv:2507.03972}.
+\bibitem{block} J.~Block, \emph{Elementarity of subgroups and complexity of theories for profinite groups}, 2024 preprint, revised 2025. \href{https://arxiv.org/abs/2405.00840}{arXiv:2405.00840}; \href{https://doi.org/10.1177/22113568251406821}{doi:10.1177/22113568251406821}.
+\bibitem{lecture} A.~Nies, \emph{Describing a group by a first-order sentence}, KIAS lecture, 2024, slide~33. \href{https://www.cs.auckland.ac.nz/~nies/talks/2024/Nies_KIAS.pdf}{Lecture slides}.
+\bibitem{nies} A.~Nies, \emph{The complexity of isomorphism between countably based profinite groups}, 2016, Sections~2 and~7. \href{https://arxiv.org/abs/1604.00609}{arXiv:1604.00609}.
+\bibitem{nst} A.~Nies, D.~Segal and K.~Tent, \emph{Finite axiomatizability for profinite groups}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{123} (2021), 597--635. \href{https://doi.org/10.1112/plms.12420}{doi:10.1112/plms.12420}.
+\bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995. \href{https://doi.org/10.1007/978-1-4612-4190-4}{doi:10.1007/978-1-4612-4190-4}.
+\end{thebibliography}
+\end{document}
